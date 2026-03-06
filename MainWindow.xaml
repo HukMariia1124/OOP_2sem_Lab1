@@ -1,0 +1,129 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Class="WpfApp1.MainWindow"
+        Title="Lab №1"
+        WindowState="Maximized"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="Transparent">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="AntiqueWhite"/>
+        </Style>
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="{x:Type GroupBox}">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="22"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Name="MainGrid" Background="LightGray">
+        <TabControl Margin="5" FontSize="16">
+            <TabItem Header="Timer">
+                <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ListBox x:Name="timerTicks" Grid.Row="0" HorizontalAlignment="Center" Width="400" FontSize="14"/>
+                    <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
+                        <Button x:Name="addTimer" Content="Add Timer" Click="AddTimer_Click"/>
+                        <Button x:Name="deleteTimer" Content="Delete Timer" Click="DeleteTimer_Click"/>
+                    </StackPanel>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Hidden" Grid.Row="2">
+                        <StackPanel x:Name="timerButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button x:Name="showAll" Content="Show All" Click="ShowAll_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="3">
+                        <TextBlock Text="Speed: "/>
+                        <TextBox x:Name="speedInput" Text="0" MinWidth="60"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Array Filter">
+                <StackPanel Margin="15">
+
+                    <TextBlock Text="Enter k:"/>
+                    <TextBox x:Name="KTextBox" HorizontalAlignment="Stretch"/>
+
+                    <TextBlock Text="Enter array (separated by space or comma):"/>
+                    <TextBox x:Name="ArrayTextBox" HorizontalAlignment="Stretch"/>
+
+                    <Button Content="Solve" Click="FilterArray_Click"/>
+
+                    <TextBlock Text="Result (Where):"/>
+                    <TextBlock x:Name="WhereResult"/>
+
+                    <TextBlock Text="Result (Custom Method):"/>
+                    <TextBlock x:Name="CustomResult"/>
+
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Series">
+
+                <StackPanel Margin="20">
+
+                    <TextBlock Text="Enter epsilon:"/>
+                    <TextBox Name="EpsilonBox" Margin="0,5,0,15" Text="0,0001"/>
+
+                    <Button Content="Solve" Click="CalculateSeries_Click"/>
+
+                    <TextBlock Name="SolvedSeriesResult" Margin="0,20,0,0" TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Menu">
+                <StackPanel Margin="15">
+                    <TextBlock Text="Enter row in format: 0 x; 1 x; 2 x, where x - real number"/>
+                    <TextBox x:Name="InputMenu"/>
+                    <Button Content="Solve" Click="SolveMenuEq"/>
+                    <TextBlock Text="Result:"/>
+                    <TextBox x:Name="ResultMenu" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="SUPERMEGABUTTON">
+                <StackPanel x:Name="supermgbtnTabItem" Margin="20">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Name="btnTransparency" Content="Transparency" Click="BtnTransparency_Click"/>
+                        <Button Name="btnBackground" Content="Background Color" Click="BtnBackground_Click"/>
+                        <Button Name="btnHello" Content="Hello World" Click="BtnHello_Click"/>
+                    </StackPanel>
+
+                    <Button Name="btnMega" Content="SUPERMEGABUTTON" Click="BtnMega_Click"/>
+
+                    <CheckBox Name="cbTransparency" Content="supermegabutton absorbs 'Transparency'" Checked="CheckBoxChanged" Unchecked="CheckBoxChanged"/>
+                    <CheckBox Name="cbBackground" Content="supermegabutton absorbs 'Background Color'" Checked="CheckBoxChanged" Unchecked="CheckBoxChanged"/>
+                    <CheckBox Name="cbHello" Content="supermegabutton absorbs 'Hello World'" Checked="CheckBoxChanged" Unchecked="CheckBoxChanged"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Sort">
+                <StackPanel>
+                    <Button Content="Check Sorting" Click="CheckSorting_Click"/>
+                    <TextBox Name="OutputBox" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
