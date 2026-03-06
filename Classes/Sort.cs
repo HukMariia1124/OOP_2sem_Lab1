@@ -103,13 +103,22 @@ namespace WpfApp1.Classes
         {
             Random rnd = new Random();
 
+            var almostSorted = Enumerable.Range(1, 500).ToArray();
+            // Swap 5 pairs of elements
+            for (int k = 0; k < 5; k++)
+            {
+                int idx1 = rnd.Next(almostSorted.Length);
+                int idx2 = rnd.Next(almostSorted.Length);
+                (almostSorted[idx1], almostSorted[idx2]) = (almostSorted[idx2], almostSorted[idx1]);
+            }
             return new int[][]
             {
                 Enumerable.Range(1, 50).OrderBy(x => rnd.Next()).ToArray(),
                 Enumerable.Range(1, 500).OrderBy(x => rnd.Next()).ToArray(),
                 Enumerable.Range(1, 5000).OrderBy(x => rnd.Next()).ToArray(),
                 Enumerable.Range(1, 50000).OrderBy(x => rnd.Next()).ToArray(),
-                Enumerable.Range(1, 500).ToArray(), // майже відсортований
+                Enumerable.Range(1, 500).ToArray(), // відсортований
+                almostSorted, // майже відсортований
                 Enumerable.Range(1, 500).Reverse().ToArray() // обернений
             };
         }
@@ -201,10 +210,6 @@ namespace WpfApp1.Classes
             }
         }
 
-        //public static void StudentSelectionSort(int[] arr)
-        //{
-        //    ReferenceSelectionSort(arr);
-        //}
         public static void StudentSelectionSort(int[] arr, CancellationToken token)
         {
             for (int i = 0; i < arr.Length - 1; i++)
